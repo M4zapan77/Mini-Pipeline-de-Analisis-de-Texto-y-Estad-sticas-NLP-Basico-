@@ -8,9 +8,9 @@
 
 ## Descripción
 
-Aplicación desarrollada en Python para realizar análisis estadístico y procesamiento básico de lenguaje natural (NLP). Permite analizar textos, identificar palabras frecuentes y clasificar sentimientos mediante un diccionario de polaridad.
+Esta es una aplicación desarrollada en Python para realizar análisis estadístico y procesamiento básico de lenguaje natural (NLP). La cual nos permite analizar textos, identificar palabras frecuentes y clasificar sentimientos mediante un diccionario de polaridad.
 
-El proyecto utiliza una arquitectura modular e incorpora una interfaz gráfica con Tkinter y soporte para diferentes formatos de documentos.
+El proyecto utiliza una arquitectura modular e incorpora una interfaz gráfica con Tkinter y soporte para diferentes formatos de documentos(pdf,word,txt).
 
 ## Funcionalidades
 
@@ -30,8 +30,7 @@ El proyecto utiliza una arquitectura modular e incorpora una interfaz gráfica c
 - Clasificación: positivo, negativo o neutro.
 
 ### Lectura de archivos e interfaz
-- Importación de archivos TXT, PDF, DOCX y Markdown.
-- Entrada manual de texto.
+- Importación de archivos TXT, PDF, DOCX.
 - Visualización de resultados mediante Tkinter.
 
 ## Estructura del proyecto
@@ -51,7 +50,7 @@ proyecto_py/
     └── AnalizadorNLP.spec
 ```
 
-Cada módulo tiene una responsabilidad específica. `main.py` es el punto de entrada y debe contener un máximo de 20 líneas.
+Cada módulo tiene una responsabilidad específica. `main.py` es el punto de entrada.
 
 ## Instalación y ejecución
 
@@ -78,6 +77,7 @@ El ejecutable se genera en `dist/AnalizadorNLP.exe`.
 - python-docx
 - Git y GitHub
 - PyInstaller
+- figma prototipado interfaz 
 
 
 **Diego Isaac Rico Hernández** 
