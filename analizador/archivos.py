@@ -4,8 +4,12 @@ import pypdf
 import docx
 def txt_a_texto(txt_path):
     """si el archivo dado es txt utilizaremos esta funcion donde se regresara el archivo en formato para leer y manipular """
-    with open(txt_path, "r") as archivo:
-        return archivo.read()
+    try:
+        with open(txt_path, encoding="utf-8-sig") as archivo:
+            return archivo.read()
+    except UnicodeDecodeError:
+        with open(txt_path, encoding="cp1252") as archivo:
+            return archivo.read()
     
 def pdf_a_texto(pdf_path):
     """si el archivo dado es pdf utilizaremos esta funcion donde se regresara el archivo en formato para leer y manipular,

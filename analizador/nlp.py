@@ -1,29 +1,14 @@
 ##Procesamiento y Metricas de IA (NLP)
 """Procesamiento de texto y métricas de diversidad léxica en español."""
-from .estadisticas import limpiar_palabra
-
-def tokenificacion(texto):
-    """Separa el texto en palabras limpias y en minúsculas."""
-    separadores = ".,;:!?¿¡…()[]{}«»“”\"/—–"
-
-    for signo in separadores:
-        texto = texto.replace(signo, " ")
-
-    palabras = []
-    for palabra in texto.split():
-        limpia = limpiar_palabra(palabra).lower()
-        if limpia:
-            palabras.append(limpia)
-
-    return palabras
-
+from .estadisticas import tokenificacion
 
 def filtrar_palabras_funcionales(palabras):
     """Filtra palabras comunes para calcular el top de palabras."""
     comunes = {"el", "la", "los", "las", "un", "una", "unos", "unas","a", "de", "en", "con", "por", "para", "y", "o", "que",
-    "al", "del"
-    }
-
+    "al", "del", "se", "es", "no", "sí", "su", "sus", "este", "esta", "estos", "estas","mi", "mis", "tu", "tus",
+    "su", "sus", "nuestro", "nuestra", "nuestros", "nuestras", "vosotros", "vosotras", "ellos", "ellas", "yo", "tú", "él", "ella", "nosotros", "nosotras",
+    "vos", "ustedes", "ellos", "ellas", "me", "te", "le", "nos", "os", "les", "lo", "la", "los", "las", "un", "una", "unos", "unas","a", "de", "en", "con", "por", "para", "y", "o", "que",
+    "al", "del", "se", "es", "no", "sí", "su", "sus", "este", "esta", "estos", "estas","mi", "mis", "tu", "tus"}
     filtradas = []
     for palabra in palabras:
         if palabra not in comunes:

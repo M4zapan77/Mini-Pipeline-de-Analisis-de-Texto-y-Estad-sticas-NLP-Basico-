@@ -3,12 +3,24 @@ conteo total de oraciones, longitud promedio de palabras y de oraciones.
 """
 
 def limpiar_palabra(palabra):
+    """esta funcion se utilizara para la eliminacion de los signos de puntuacion, solo aplica en estos"""
     puntuacion = ".,;:!?¡¿()[]{}\"'"
     return palabra.strip(puntuacion)
 
+def tokenificacion(texto):
+    """Separa el texto en palabras limpias y en minúsculas."""
+    separadores = ".,;:!?¿¡…()[]{}«»“”\"/—–"
+    for signo in separadores:
+        texto = texto.replace(signo, " ")
+    palabras = []
+    for palabra in texto.split():
+        limpia = limpiar_palabra(palabra).lower()
+        if limpia:
+            palabras.append(limpia)
+    return palabras
+
 def contar_palabras(texto):
-    palabras = texto.split()
-    return len([palabra for palabra in palabras if limpiar_palabra(palabra)])
+    return len(tokenificacion(texto))
 
 def contar_caracteres(texto):
     caracteres_con_espacios = len(texto)
@@ -35,17 +47,10 @@ def contar_oraciones(texto):
     return len(obtener_oraciones(texto))
 
 def longitud_promedio_palabras(texto):
-    palabras = texto.split()
-    total_caracteres = 0
-    total_palabras = 0
-    for palabra in palabras:
-        palabra_limpia = limpiar_palabra(palabra)
-        if palabra_limpia:
-            total_caracteres += len(palabra_limpia)
-            total_palabras += 1
-    if total_palabras == 0:
+    palabras = tokenificacion(texto)
+    if not palabras:
         return 0
-    return total_caracteres / total_palabras
+    return sum(len(palabra) for palabra in palabras) / len(palabras)
 
 def longitud_promedio_oraciones(texto):
     oraciones = obtener_oraciones(texto)

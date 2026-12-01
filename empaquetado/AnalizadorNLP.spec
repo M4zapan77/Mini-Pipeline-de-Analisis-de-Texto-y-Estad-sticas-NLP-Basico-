@@ -5,7 +5,7 @@ a = Analysis(
     ['../main.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('../analizador/datos/lexico_afinn.en.es.csv', 'analizador/datos')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
