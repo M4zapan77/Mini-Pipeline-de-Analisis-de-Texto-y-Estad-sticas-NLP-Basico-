@@ -89,3 +89,8 @@ Ingeniería en Inteligencia Artificial
 Universidad Iberoamericana León
 
 **Fecha de entrega:** 1 de diciembre de 2026.
+
+
+## Bibliografia 
+diccionario con Afinn https://github.com/jboscomendoza/rpubs/tree/master/sentimientos_afinn
+importación modulo para pdf https://pypi.org/project/pypdf/
