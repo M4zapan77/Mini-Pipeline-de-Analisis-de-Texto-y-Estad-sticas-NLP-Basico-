@@ -56,7 +56,7 @@ El ejecutable se genera en `dist/AnalizadorNLP.exe`.
 
 ## Herramientas
 
-El proyecto utiliza Git y GitHub para el control de versiones y Figma para el prototipo de la interfaz.
+El proyecto utiliza Git y GitHub para el control de versiones.
 
 ## Bibliografía
 
